@@ -1,6 +1,6 @@
 # Portfólio de Gabriela Dilly Silva
 
-Este repositório é o **portfólio de Gabriela Dilly Silva** (Dilly Development), publicado no GitHub Pages em https://gabidillysilva-beep.github.io/
+Este repositório é o **portfólio de Gabriela Dilly Silva** (Dilly Development), publicado no GitHub Pages em https://gabidillysilva-beep.github.io/portfolio/
 
 ## O que o site mostra
 
@@ -20,9 +20,10 @@ Identidade **dark neon**, inspirada nas cores de código (syntax highlighting):
 
 ## Arquivos
 
-- `index.html` — conteúdo e estrutura
-- `styles.css` — identidade visual e responsividade
-- `script.js` — menu do celular e animações leves
+- `index.html` — redirecionamento do endereço antigo para `/portfolio/`
+- `portfolio/index.html` — conteúdo e estrutura do portfólio
+- `portfolio/styles.css` — identidade visual e responsividade
+- `portfolio/script.js` — menu do celular e animações leves
 - `.nojekyll` — publica os arquivos estáticos diretamente no GitHub Pages
 
 Não há banco de dados, servidor, mensalidade ou ferramenta paga. Para atualizar, basta alterar os arquivos e enviar uma nova versão ao repositório.
