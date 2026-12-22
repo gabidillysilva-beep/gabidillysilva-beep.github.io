@@ -1,6 +1,6 @@
-# Portfólio — Gabriela Dilly Silva
+# Portfólio de Gabriela Dilly Silva
 
-Site estático de portfólio da **Dilly Development**, feito para hospedagem gratuita no **GitHub Pages**.
+Este repositório é o **portfólio de Gabriela Dilly Silva** (Dilly Development), publicado no GitHub Pages em https://gabidillysilva-beep.github.io/
 
 ## O que o site mostra
 
@@ -12,14 +12,11 @@ Site estático de portfólio da **Dilly Development**, feito para hospedagem gra
 
 ## Identidade visual
 
-A direção escolhida combina:
+Identidade **dark neon**, inspirada nas cores de código (syntax highlighting):
 
-- **Verde-petróleo profundo** para confiança e tecnologia
-- **Terracota** para acolhimento, presença humana e chamada para ação
-- **Creme quente** para leitura confortável
-- **Dourado** em detalhes, sem exagero
-
-O objetivo é chamar atenção de clientes de pequenos negócios sem parecer um portfólio genérico de tecnologia: benefício claro na primeira tela, foto real, serviços objetivos, projetos com problema e solução, processo de trabalho e um único caminho principal de contato.
+- Fundo escuro estilo dark
+- Azul neon, rosa neon, amarelo e verde
+- Roxo em detalhes
 
 ## Arquivos
 
