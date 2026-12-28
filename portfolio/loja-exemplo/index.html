@@ -123,7 +123,7 @@ const sacola=new Map();
 const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 document.getElementById('grade').innerHTML=PRODUTOS.map((p,i)=>`
 <article class="card"><img src="${p.foto}" onclick="verFotos(${i})" style="cursor:pointer" alt="${p.nome} — Miss Dilly Ateliê" loading="lazy">
-<div class="card-in"><h3 onclick="verFotos(${i})" style="cursor:pointer">${p.nome} 📷</h3><p>${p.desc}<br><b>Observação:</b> você pode modificar a cor da bolsa e as ferragens — prateado, dourado ou grafite.</p>
+<div class="card-in"><h3 onclick="verFotos(${i})" style="cursor:pointer">${p.nome}</h3><p>${p.desc}<br><b>Observação:</b> você pode modificar a cor da bolsa e as ferragens — prateado, dourado ou grafite.</p>
 <div class="preco">${real(p.preco)} <small>(exemplo)</small></div>
 <button class="add" onclick="adicionar(${i})">Adicionar à sacola 👜</button></div></article>`).join('');
 function adicionar(i){sacola.set(i,(sacola.get(i)||0)+1);atualizar();abrir()}
