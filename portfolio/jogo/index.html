@@ -203,8 +203,9 @@ function atualizar(dt){
    for(let k=0;k<12;k++)particulas.push({x:it.x,y:it.y,vx:(Math.random()-.5)*260,vy:(Math.random()-.5)*260,vida:.55,cor:it.cor});
    bip(520+fagulhas*14,.1,.13);
    const acesas=atualizarHabilidades();
-   if(fagulhas>=META){terminar(true);return}
+   if(fagulhas>=META){try{parent.postMessage({tipo:'acenda-portfolio',acesas:6,habilidade:'todas'},'*')}catch(e){}terminar(true);return}
    if(fagulhas%5===0){
+    try{parent.postMessage({tipo:'acenda-portfolio',acesas:acesas,habilidade:HABILIDADES[acesas-1].nome},'*')}catch(e){}
     mensagem(`💡 ${HABILIDADES[acesas-1].nome} acendeu! Faltam ${META-fagulhas} fagulhas.`);
     bip(880,.22,.18);
    }else mensagem(`✨ ${fagulhas} de ${META} fagulhas · faltam ${META-fagulhas} · ${'❤️'.repeat(vidas)}`);

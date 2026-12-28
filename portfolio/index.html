@@ -30,6 +30,12 @@
     "knowsAbout": ["n8n", "Inteligência Artificial", "Excel", "Google Sheets", "Automação de processos", "Precificação"]
   }
   </script>
+
+  <style>
+    .parte-acesa{outline:3px solid var(--brilho,#f472b6);outline-offset:6px;border-radius:24px;box-shadow:0 0 34px var(--brilho,#f472b6);transition:box-shadow .6s ease,outline-color .6s ease}
+    .menu-aceso{color:#fde047 !important;text-shadow:0 0 14px #f472b6}
+    #aviso-aceso{display:none;text-align:center;font-weight:800;margin-top:12px;color:#fde047}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -104,6 +110,7 @@
       <iframe src="jogo/" title="Jogo Acenda o Portfólio" loading="lazy" style="width:100%;height:min(78dvh,760px);min-height:520px;border:1px solid #334155;border-radius:22px;background:#070b1d"></iframe>
       <p style="text-align:center;margin-top:14px">
         <a class="button button-secondary" href="#servicos">⏭️ Pular e ver o portfólio</a>
+        <span id="aviso-aceso" role="status"></span>
       </p>
     </section>
 
@@ -312,5 +319,38 @@
 
   <script src="script.js"></script>
 <script data-goatcounter="https://gabidilly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <script>
+    // Conforme a pessoa coleta fagulhas no joguinho, as partes do portfólio vão acendendo/brilhando.
+    // Quem pula vê o portfólio normal, sem precisar jogar.
+    (function(){
+      var partes=[
+        {secao:'servicos', menu:'a[href="#servicos"]', cor:'#f472b6', nome:'n8n'},
+        {secao:'projetos', menu:'a[href="#projetos"]', cor:'#38bdf8', nome:'Inteligência Artificial'},
+        {secao:'projetos', menu:'a[href="#projetos"]', cor:'#22d3ee', nome:'React'},
+        {secao:'sobre',    menu:'a[href="#sobre"]',    cor:'#60a5fa', nome:'TypeScript'},
+        {secao:'contato',  menu:'a[href="#contato"]',  cor:'#34d399', nome:'Supabase'},
+        {secao:'servicos', menu:'a[href="#servicos"]', cor:'#a3e635', nome:'Excel'}
+      ];
+      window.addEventListener('message',function(ev){
+        var d=ev.data;
+        if(!d||d.tipo!=='acenda-portfolio')return;
+        var n=Math.max(0,Math.min(6,d.acesas||0));
+        for(var i=0;i<n;i++){
+          var parte=partes[i],secao=document.getElementById(parte.secao);
+          if(secao){secao.classList.add('parte-acesa');secao.style.setProperty('--brilho',parte.cor);}
+          var menu=document.querySelector('.main-nav '+parte.menu);
+          if(menu)menu.classList.add('menu-aceso');
+        }
+        var aviso=document.getElementById('aviso-aceso');
+        if(aviso&&n>0){
+          aviso.style.display='block';
+          aviso.textContent=n>=6
+            ?'🎉 Portfólio todo aceso! Role para ver Serviços, Projetos, Sobre e Contato brilhando.'
+            :'💡 '+partes[n-1].nome+' acendeu uma parte do portfólio ('+n+' de 6). Continue coletando!';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
