@@ -26,7 +26,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background
 .caixa{background:#111936;border:1px solid #475569;border-radius:22px;padding:14px 20px;max-width:760px;width:min(96%,760px);max-height:100%;overflow:hidden;line-height:1.4}
 .caixa p{margin:6px 0}
 .botoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:8px}
-.caixa h2{margin:0 0 4px;font-size:clamp(22px,3.6vw,32px);white-space:nowrap}
+.caixa h2{margin:0 0 4px;font-size:clamp(22px,3.6vw,32px)}
 a.ver-portfolio{display:inline-block;margin-top:10px;background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 24px}
 a.contato{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#04150c;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 24px}
 #confetes{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -37,7 +37,9 @@ a.contato{display:inline-block;margin-top:10px;background:linear-gradient(90deg,
  #objetivo{font-size:13px;padding:6px 9px}#mensagem{font-size:14px;min-height:30px}
  .habilidade{font-size:12px;padding:3px 8px}
  
- .caixa{padding:12px;font-size:14px}
+ .caixa{padding:12px;font-size:14px;width:100%}
+ button.principal{font-size:18px;padding:13px 24px}
+ a.ver-portfolio,a.contato{padding:12px 18px}
 }
 @media(max-height:560px) and (orientation:landscape){
  h1{display:none}#palco{width:min(100%,calc((100dvh - 150px)*1.5))}
@@ -99,12 +101,23 @@ const HABILIDADES=[
 ];
 const META=30,TEMPO=45;
 let jogando=false,tempo=0,fagulhas=0,vidas=3,protecaoAte=0,somLigado=true;
+let LARGURA=1280,ALTURA=640;
 let bolinha={x:640,y:360,r:26,vx:0,vy:0};
 let itens=[],bugs=[],particulas=[],teclas={},arrasto=null,ultimo=0;
 
 $('habilidades').innerHTML=HABILIDADES.map((h,i)=>
  `<span class="habilidade" id="hab${i}" style="--cor:${h.cor}">💡 ${h.nome}</span>`).join('');
 
+function ajustarTela(){
+ const palco=$('palco'),r=palco.getBoundingClientRect();
+ const retrato=r.height>r.width*1.05;
+ const novaL=retrato?720:1280,novaA=retrato?980:640;
+ if(novaL===LARGURA&&novaA===ALTURA)return;
+ const sx=novaL/LARGURA,sy=novaA/ALTURA;
+ LARGURA=novaL;ALTURA=novaA;tela.width=LARGURA;tela.height=ALTURA;
+ bolinha.x*=sx;bolinha.y*=sy;
+ for(const o of itens.concat(bugs,particulas)){o.x*=sx;o.y*=sy}
+}
 function mensagem(t){$('mensagem').textContent=t}
 function bip(freq,dur=.12,vol=.14){
  if(!somLigado)return;
@@ -124,10 +137,10 @@ function longeDeTudo(x,y,dist){
 }
 function posicaoLivre(dist){
  for(let i=0;i<60;i++){
-  const x=50+Math.random()*1180,y=60+Math.random()*520;
+  const x=50+Math.random()*(LARGURA-100),y=70+Math.random()*(ALTURA-140);
   if(longeDeTudo(x,y,dist))return{x,y};
  }
- return{x:100+Math.random()*1080,y:100+Math.random()*440};
+ return{x:80+Math.random()*(LARGURA-160),y:90+Math.random()*(ALTURA-180)};
 }
 function nascerFagulha(){
  const p=posicaoLivre(120);
@@ -145,7 +158,7 @@ function atualizarHabilidades(){
 }
 function comecar(){
  jogando=true;tempo=0;fagulhas=0;vidas=3;protecaoAte=0;
- bolinha={x:640,y:360,r:26,vx:0,vy:0};
+ bolinha={x:LARGURA/2,y:ALTURA/2,r:26,vx:0,vy:0};
  itens=[];bugs=[];particulas=[];
  for(let i=0;i<6;i++)nascerFagulha();
  for(let i=0;i<3;i++)nascerBug();
@@ -189,15 +202,15 @@ function atualizar(dt){
   const n=Math.hypot(dx,dy);
   bolinha.vx=dx/n*430;bolinha.vy=dy/n*430;
  }else if(!arrasto){bolinha.vx*=.82;bolinha.vy*=.82}
- bolinha.x=Math.max(bolinha.r,Math.min(1280-bolinha.r,bolinha.x+bolinha.vx*dt));
- bolinha.y=Math.max(bolinha.r,Math.min(640-bolinha.r,bolinha.y+bolinha.vy*dt));
+ bolinha.x=Math.max(bolinha.r,Math.min(LARGURA-bolinha.r,bolinha.x+bolinha.vx*dt));
+ bolinha.y=Math.max(bolinha.r,Math.min(ALTURA-bolinha.r,bolinha.y+bolinha.vy*dt));
 
  for(const bug of bugs){
   bug.x+=bug.vx*dt;bug.y+=bug.vy*dt;
-  if(bug.x<bug.r||bug.x>1280-bug.r)bug.vx*=-1;
-  if(bug.y<bug.r||bug.y>640-bug.r)bug.vy*=-1;
-  bug.x=Math.max(bug.r,Math.min(1280-bug.r,bug.x));
-  bug.y=Math.max(bug.r,Math.min(640-bug.r,bug.y));
+  if(bug.x<bug.r||bug.x>LARGURA-bug.r)bug.vx*=-1;
+  if(bug.y<bug.r||bug.y>ALTURA-bug.r)bug.vy*=-1;
+  bug.x=Math.max(bug.r,Math.min(LARGURA-bug.r,bug.x));
+  bug.y=Math.max(bug.r,Math.min(ALTURA-bug.r,bug.y));
  }
  for(let i=itens.length-1;i>=0;i--){
   const it=itens[i];it.pulso+=dt*5;
@@ -233,14 +246,15 @@ function atualizar(dt){
 }
 function comboReset(){}
 function desenhar(){
- ctx.clearRect(0,0,1280,640);
- const fundo=ctx.createLinearGradient(0,0,0,640);
+ ctx.clearRect(0,0,LARGURA,ALTURA);
+ const fundo=ctx.createLinearGradient(0,0,0,ALTURA);
  fundo.addColorStop(0,'#111936');fundo.addColorStop(1,'#070b1d');
- ctx.fillStyle=fundo;ctx.fillRect(0,0,1280,640);
+ ctx.fillStyle=fundo;ctx.fillRect(0,0,LARGURA,ALTURA);
  // cidade neon ao fundo, acendendo conforme as habilidades
  const acesas=Math.floor(fagulhas/5);
- for(let i=0;i<16;i++){
-  const larg=64,alt=90+((i*53)%150),x=i*82+8,y=640-alt;
+ const predios=Math.ceil(LARGURA/82);
+ for(let i=0;i<predios;i++){
+  const larg=64,alt=90+((i*53)%150),x=i*82+8,y=ALTURA-alt;
   ctx.fillStyle=i<acesas*2?'#1e3a5f':'#0f172a';
   ctx.fillRect(x,y,larg,alt);
   for(let j=0;j<12;j++){
@@ -301,7 +315,7 @@ function quadro(t){
 }
 function posicao(e){
  const r=tela.getBoundingClientRect();
- return{x:(e.clientX-r.left)*1280/r.width,y:(e.clientY-r.top)*640/r.height};
+ return{x:(e.clientX-r.left)*LARGURA/r.width,y:(e.clientY-r.top)*ALTURA/r.height};
 }
 tela.addEventListener('pointerdown',e=>{
  if(!jogando)return;
@@ -310,8 +324,8 @@ tela.addEventListener('pointerdown',e=>{
 tela.addEventListener('pointermove',e=>{
  if(!arrasto||!jogando)return;
  const p=posicao(e);
- bolinha.x=Math.max(bolinha.r,Math.min(1280-bolinha.r,bolinha.x+(p.x-arrasto.x)*1.35));
- bolinha.y=Math.max(bolinha.r,Math.min(640-bolinha.r,bolinha.y+(p.y-arrasto.y)*1.35));
+ bolinha.x=Math.max(bolinha.r,Math.min(LARGURA-bolinha.r,bolinha.x+(p.x-arrasto.x)*1.35));
+ bolinha.y=Math.max(bolinha.r,Math.min(ALTURA-bolinha.r,bolinha.y+(p.y-arrasto.y)*1.35));
  bolinha.vx=(p.x-arrasto.x)*8;bolinha.vy=(p.y-arrasto.y)*8;
  arrasto=p;
 });
@@ -326,6 +340,10 @@ addEventListener('keyup',e=>teclas[e.key.length===1?e.key.toLowerCase():e.key]=f
 $('jogar').onclick=comecar;
 $('deNovo').onclick=comecar;
 $('som').onclick=()=>{somLigado=!somLigado;$('som').textContent=somLigado?'🔊':'🔇'};
+ajustarTela();
+new ResizeObserver(ajustarTela).observe($('palco'));
+addEventListener('resize',ajustarTela);
+bolinha.x=LARGURA/2;bolinha.y=ALTURA/2;
 for(let i=0;i<6;i++)nascerFagulha();
 for(let i=0;i<3;i++)nascerBug();
 desenhar();requestAnimationFrame(quadro);

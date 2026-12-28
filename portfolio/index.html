@@ -34,6 +34,8 @@
     .parte-acesa{outline:3px solid var(--brilho,#f472b6);outline-offset:6px;border-radius:24px;box-shadow:0 0 34px var(--brilho,#f472b6);transition:box-shadow .6s ease,outline-color .6s ease}
     .menu-aceso{color:#fde047 !important;text-shadow:0 0 14px #f472b6}
     #aviso-aceso{display:none;text-align:center;font-weight:800;margin-top:12px;color:#fde047}
+    .jogo-frame{width:100%;height:min(94dvh,900px);min-height:620px;overflow:hidden;border:1px solid #334155;border-radius:22px;background:#070b1d}
+    @media(max-width:700px){.jogo-frame{height:calc(100dvh - 80px);min-height:540px;border-radius:16px}}
   </style>
 </head>
 <body>
@@ -111,7 +113,7 @@
         <a class="button button-secondary" href="#servicos">⏭️ Pular e ver o portfólio</a>
         <span id="aviso-aceso" role="status"></span>
       </p>
-      <iframe src="jogo/?v=4" scrolling="no" title="Jogo Acenda o Portfólio" loading="lazy" style="width:100%;height:min(94dvh,900px);min-height:620px;overflow:hidden;border:1px solid #334155;border-radius:22px;background:#070b1d"></iframe>
+      <iframe class="jogo-frame" src="jogo/?v=5" scrolling="no" title="Jogo Acenda o Portfólio" loading="lazy"></iframe>
     </section>
 
     <section class="proof-strip" aria-label="Formação e experiência">
