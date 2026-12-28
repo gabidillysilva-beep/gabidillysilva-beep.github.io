@@ -18,8 +18,8 @@ button.principal{background:linear-gradient(90deg,#ec4899,#8b5cf6);font-size:20p
 #habilidades{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
 .habilidade{border:1px solid #334155;color:#64748b;border-radius:999px;padding:4px 10px;font-weight:700;transition:.3s;font-size:14px}
 .habilidade.acesa{color:#07101f;background:var(--cor);border-color:var(--cor);box-shadow:0 0 18px var(--cor)}
-#palco{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}
-canvas{width:min(100%,calc((100dvh - 178px)*1.5));max-height:100%;height:auto;aspect-ratio:3/2;display:block;background:#0b1230;border:2px solid #334155;border-radius:20px;touch-action:none}
+#palco{position:relative;flex:1;min-height:0;width:100%}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0b1230;border:2px solid #334155;border-radius:20px;touch-action:none}
 #mensagem{min-height:34px;text-align:center;font-size:16px;font-weight:700;padding:5px}
 .painel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,20,.55);border-radius:20px;padding:10px;text-align:center;overflow:hidden}
 .painel.aberto{display:flex}
@@ -36,7 +36,7 @@ a.contato{display:inline-block;margin-top:10px;background:linear-gradient(90deg,
  main{padding:6px}
  #objetivo{font-size:13px;padding:6px 9px}#mensagem{font-size:14px;min-height:30px}
  .habilidade{font-size:12px;padding:3px 8px}
- canvas{width:min(100%,calc((100dvh - 200px)*1.5))}
+ 
  .caixa{padding:12px;font-size:14px}
 }
 @media(max-height:560px) and (orientation:landscape){
@@ -61,7 +61,7 @@ Desvie dos <b>bugs vermelhos 🐞</b>: cada um tira 1 coração. Você tem ❤�
 <div id="habilidades"></div>
 
 <div id="palco">
-<canvas id="tela" width="960" height="640" aria-label="Jogo Acenda o Portfólio"></canvas>
+<canvas id="tela" width="1280" height="640" aria-label="Jogo Acenda o Portfólio"></canvas>
 
 <section class="painel aberto" id="inicio"><div class="caixa">
 <h2>✨ Acenda o Portfólio</h2>
@@ -99,7 +99,7 @@ const HABILIDADES=[
 ];
 const META=30,TEMPO=45;
 let jogando=false,tempo=0,fagulhas=0,vidas=3,protecaoAte=0,somLigado=true;
-let bolinha={x:480,y:360,r:26,vx:0,vy:0};
+let bolinha={x:640,y:360,r:26,vx:0,vy:0};
 let itens=[],bugs=[],particulas=[],teclas={},arrasto=null,ultimo=0;
 
 $('habilidades').innerHTML=HABILIDADES.map((h,i)=>
@@ -124,10 +124,10 @@ function longeDeTudo(x,y,dist){
 }
 function posicaoLivre(dist){
  for(let i=0;i<60;i++){
-  const x=50+Math.random()*860,y=60+Math.random()*520;
+  const x=50+Math.random()*1180,y=60+Math.random()*520;
   if(longeDeTudo(x,y,dist))return{x,y};
  }
- return{x:100+Math.random()*760,y:100+Math.random()*440};
+ return{x:100+Math.random()*1080,y:100+Math.random()*440};
 }
 function nascerFagulha(){
  const p=posicaoLivre(120);
@@ -145,7 +145,7 @@ function atualizarHabilidades(){
 }
 function comecar(){
  jogando=true;tempo=0;fagulhas=0;vidas=3;protecaoAte=0;
- bolinha={x:480,y:360,r:26,vx:0,vy:0};
+ bolinha={x:640,y:360,r:26,vx:0,vy:0};
  itens=[];bugs=[];particulas=[];
  for(let i=0;i<6;i++)nascerFagulha();
  for(let i=0;i<3;i++)nascerBug();
@@ -189,14 +189,14 @@ function atualizar(dt){
   const n=Math.hypot(dx,dy);
   bolinha.vx=dx/n*430;bolinha.vy=dy/n*430;
  }else if(!arrasto){bolinha.vx*=.82;bolinha.vy*=.82}
- bolinha.x=Math.max(bolinha.r,Math.min(960-bolinha.r,bolinha.x+bolinha.vx*dt));
+ bolinha.x=Math.max(bolinha.r,Math.min(1280-bolinha.r,bolinha.x+bolinha.vx*dt));
  bolinha.y=Math.max(bolinha.r,Math.min(640-bolinha.r,bolinha.y+bolinha.vy*dt));
 
  for(const bug of bugs){
   bug.x+=bug.vx*dt;bug.y+=bug.vy*dt;
-  if(bug.x<bug.r||bug.x>960-bug.r)bug.vx*=-1;
+  if(bug.x<bug.r||bug.x>1280-bug.r)bug.vx*=-1;
   if(bug.y<bug.r||bug.y>640-bug.r)bug.vy*=-1;
-  bug.x=Math.max(bug.r,Math.min(960-bug.r,bug.x));
+  bug.x=Math.max(bug.r,Math.min(1280-bug.r,bug.x));
   bug.y=Math.max(bug.r,Math.min(640-bug.r,bug.y));
  }
  for(let i=itens.length-1;i>=0;i--){
@@ -233,13 +233,13 @@ function atualizar(dt){
 }
 function comboReset(){}
 function desenhar(){
- ctx.clearRect(0,0,960,640);
+ ctx.clearRect(0,0,1280,640);
  const fundo=ctx.createLinearGradient(0,0,0,640);
  fundo.addColorStop(0,'#111936');fundo.addColorStop(1,'#070b1d');
- ctx.fillStyle=fundo;ctx.fillRect(0,0,960,640);
+ ctx.fillStyle=fundo;ctx.fillRect(0,0,1280,640);
  // cidade neon ao fundo, acendendo conforme as habilidades
  const acesas=Math.floor(fagulhas/5);
- for(let i=0;i<12;i++){
+ for(let i=0;i<16;i++){
   const larg=64,alt=90+((i*53)%150),x=i*82+8,y=640-alt;
   ctx.fillStyle=i<acesas*2?'#1e3a5f':'#0f172a';
   ctx.fillRect(x,y,larg,alt);
@@ -301,7 +301,7 @@ function quadro(t){
 }
 function posicao(e){
  const r=tela.getBoundingClientRect();
- return{x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*640/r.height};
+ return{x:(e.clientX-r.left)*1280/r.width,y:(e.clientY-r.top)*640/r.height};
 }
 tela.addEventListener('pointerdown',e=>{
  if(!jogando)return;
@@ -310,7 +310,7 @@ tela.addEventListener('pointerdown',e=>{
 tela.addEventListener('pointermove',e=>{
  if(!arrasto||!jogando)return;
  const p=posicao(e);
- bolinha.x=Math.max(bolinha.r,Math.min(960-bolinha.r,bolinha.x+(p.x-arrasto.x)*1.35));
+ bolinha.x=Math.max(bolinha.r,Math.min(1280-bolinha.r,bolinha.x+(p.x-arrasto.x)*1.35));
  bolinha.y=Math.max(bolinha.r,Math.min(640-bolinha.r,bolinha.y+(p.y-arrasto.y)*1.35));
  bolinha.vx=(p.x-arrasto.x)*8;bolinha.vy=(p.y-arrasto.y)*8;
  arrasto=p;
