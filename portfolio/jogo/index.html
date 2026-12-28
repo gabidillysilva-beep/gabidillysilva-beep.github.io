@@ -6,33 +6,36 @@
 <title>Acenda o Portfólio — Dilly development</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#070b1d;color:#f8fafc;min-height:100dvh}
-main{width:min(100vw,980px);margin:auto;padding:10px}
+html,body{height:100%;overflow:hidden}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#070b1d;color:#f8fafc;height:100dvh}
+main{width:min(100vw,1100px);height:100dvh;margin:auto;padding:8px;display:flex;flex-direction:column}
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(22px,4vw,34px);margin:4px 0}
+h1{font-size:clamp(20px,3.4vw,30px);margin:2px 0}
 h1 span{color:#f472b6}
 button{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;background:#1e293b;color:#fff;min-height:44px}
-button.principal{background:linear-gradient(90deg,#ec4899,#8b5cf6);font-size:20px;padding:16px 34px}
-#objetivo{background:#111936;border:1px solid #334155;border-radius:16px;padding:10px 14px;margin:8px 0;line-height:1.45}
-#habilidades{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.habilidade{border:1px solid #334155;color:#64748b;border-radius:999px;padding:6px 12px;font-weight:700;transition:.3s}
+button.principal{background:linear-gradient(90deg,#ec4899,#8b5cf6);font-size:20px;padding:14px 34px}
+#objetivo{background:#111936;border:1px solid #334155;border-radius:14px;padding:7px 12px;margin:5px 0;line-height:1.35;font-size:15px}
+#habilidades{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.habilidade{border:1px solid #334155;color:#64748b;border-radius:999px;padding:4px 10px;font-weight:700;transition:.3s;font-size:14px}
 .habilidade.acesa{color:#07101f;background:var(--cor);border-color:var(--cor);box-shadow:0 0 18px var(--cor)}
-#palco{position:relative;width:min(100%,calc((100dvh - 250px)*1.5));margin:auto}
-canvas{width:100%;height:auto;aspect-ratio:3/2;display:block;background:#0b1230;border:2px solid #334155;border-radius:20px;touch-action:none}
-#mensagem{min-height:42px;text-align:center;font-size:18px;font-weight:700;padding:8px}
+#palco{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}
+canvas{width:min(100%,calc((100dvh - 205px)*1.5));max-height:100%;height:auto;aspect-ratio:3/2;display:block;background:#0b1230;border:2px solid #334155;border-radius:20px;touch-action:none}
+#mensagem{min-height:34px;text-align:center;font-size:16px;font-weight:700;padding:5px}
 .painel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,20,.72);border-radius:20px;padding:14px;text-align:center}
 .painel.aberto{display:flex}
-.caixa{background:#111936;border:1px solid #475569;border-radius:22px;padding:22px;max-width:560px;width:100%;max-height:94%;overflow:auto;line-height:1.55}
-.caixa h2{margin:0 0 8px;font-size:clamp(24px,5vw,38px)}
+.caixa{background:#111936;border:1px solid #475569;border-radius:22px;padding:16px;max-width:560px;width:100%;max-height:100%;overflow:hidden;line-height:1.45}
+.caixa h2{margin:0 0 6px;font-size:clamp(22px,4.4vw,34px)}
 a.ver-portfolio{display:inline-block;margin-top:10px;background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 24px}
 a.contato{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#04150c;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 24px}
 #confetes{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .confete{position:absolute;top:-20px;width:10px;height:16px;animation:cair 2.6s linear forwards}
 @keyframes cair{to{transform:translateY(110dvh) rotate(720deg)}}
 @media(max-width:700px){
- main{padding:6px}#palco{width:100%}
- #objetivo{font-size:14px}#mensagem{font-size:15px}
- .habilidade{font-size:13px;padding:5px 9px}
+ main{padding:6px}
+ #objetivo{font-size:13px;padding:6px 9px}#mensagem{font-size:14px;min-height:30px}
+ .habilidade{font-size:12px;padding:3px 8px}
+ canvas{width:min(100%,calc((100dvh - 215px)*1.5))}
+ .caixa{padding:12px;font-size:14px}
 }
 @media(max-height:560px) and (orientation:landscape){
  h1{display:none}#palco{width:min(100%,calc((100dvh - 150px)*1.5))}
