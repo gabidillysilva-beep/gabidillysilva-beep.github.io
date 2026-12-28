@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planilha de Precificação — exemplo | Dilly development</title>
+<meta name="description" content="Planilha de precificação de exemplo feita por Gabriela Dilly Silva: materiais por fração, valor da hora, custos fixos, brindes e embalagens e lucro, calculando ao vivo.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#070b1d;color:#f8fafc}
+main{width:min(100vw,980px);margin:auto;padding:16px}
+h1{font-size:clamp(24px,4.5vw,38px);margin:6px 0}
+h1 span{color:#4ade80}
+p{line-height:1.55;color:#cbd5e1}
+.voltar{display:inline-block;background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 20px;margin:6px 0}
+.cartao{background:#111936;border:1px solid #334155;border-radius:20px;padding:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid #334155;padding:9px;text-align:left}
+th{background:#1e293b}
+input{width:100%;min-width:74px;background:#0b1230;color:#fff;border:1px solid #475569;border-radius:9px;padding:9px;font-size:15px}
+input.nome{min-width:130px}
+.linha-total td{font-weight:900;background:#14532d}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{font-weight:700;display:block}
+label small{display:block;color:#94a3b8;font-weight:400;margin:3px 0 6px}
+.resultado{font-size:clamp(26px,5vw,42px);font-weight:900;color:#4ade80}
+button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#04150c;font-size:16px;margin:6px 6px 0 0}
+.formula{color:#fde047;font-family:ui-monospace,monospace;font-size:14px}
+@media(max-width:700px){main{padding:10px}table{font-size:13px}th,td{padding:6px}input{padding:7px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<a class="voltar" href="../#projetos">← Voltar ao portfólio</a>
+<h1>📊 Planilha de <span>Precificação</span></h1>
+<p>Esta é a planilha de verdade que deu origem à Calculadora Artesanal, em versão de exemplo com valores fictícios. <b>Edite os números amarelos</b> e veja tudo recalculando ao vivo, igual no Excel. Nenhum dado sai do seu aparelho.</p>
+
+<section class="cartao">
+<h2>1. Materiais (por fração do pacote)</h2>
+<p class="formula">custo do material = preço pago × (quanto usa ÷ quanto vem no pacote)</p>
+<div style="overflow-x:auto">
+<table id="materiais">
+<thead><tr><th>Material</th><th>Preço pago (R$)</th><th>Quanto vem</th><th>Quanto usa</th><th>Custo (R$)</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr class="linha-total"><td colspan="4">Total de materiais</td><td id="totalMateriais">R$ 0,00</td></tr></tfoot>
+</table>
+</div>
+<button id="adicionar" type="button">+ Adicionar material</button>
+</section>
+
+<section class="cartao">
+<h2>2. Seu tempo, custos e lucro</h2>
+<div class="grade">
+<label>Meta de ganho no mês (R$)<small>valor da hora = meta ÷ 160 horas</small><input id="meta" type="number" step="0.01" value="4000"></label>
+<label>Horas neste trabalho<small>mão de obra = horas × valor da hora</small><input id="horas" type="number" step="0.25" value="1"></label>
+<label>Custos fixos (R$)<small>água, luz, internet, aluguel (parte deste trabalho)</small><input id="fixos" type="number" step="0.01" value="0.70"></label>
+<label>Brindes e embalagens (R$)<small>caixa, fita, etiqueta, brinde</small><input id="brindes" type="number" step="0.01" value="6"></label>
+<label>Lucro (%)<small>porcentagem sobre o custo total</small><input id="lucro" type="number" step="1" value="50"></label>
+</div>
+</section>
+
+<section class="cartao">
+<h2>3. Resultado</h2>
+<table>
+<tr><td>Valor da sua hora</td><td id="valorHora">—</td></tr>
+<tr><td>Mão de obra</td><td id="maoObra">—</td></tr>
+<tr><td>Materiais</td><td id="resMateriais">—</td></tr>
+<tr><td>Custos fixos + brindes e embalagens</td><td id="resOutros">—</td></tr>
+<tr class="linha-total"><td>Custo total</td><td id="custoTotal">—</td></tr>
+</table>
+<p>Preço final com lucro:</p>
+<div class="resultado" id="precoFinal">R$ 0,00</div>
+<p class="formula">preço final = custo total × (1 + lucro ÷ 100)</p>
+<button id="baixar" type="button">⬇️ Baixar esta planilha (.csv)</button>
+<a class="voltar" href="mailto:dilly.dev.ti@hotmail.com?subject=Quero%20uma%20planilha%20assim">💬 Quer uma planilha assim? Fala comigo</a>
+</section>
+<p>Feita por Gabriela Dilly Silva · Dilly development · Excel e Google Sheets</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const reais=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const numero=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n};
+const exemplos=[
+ {nome:'Material A (exemplo)',preco:60,vem:100,usa:100},
+ {nome:'Material B (exemplo)',preco:49.22,vem:100,usa:50}
+];
+function linha(m){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td><input class="nome" value="'+m.nome+'"></td>'+
+  '<td><input class="preco" type="number" step="0.01" value="'+m.preco+'"></td>'+
+  '<td><input class="vem" type="number" step="0.01" value="'+m.vem+'"></td>'+
+  '<td><input class="usa" type="number" step="0.01" value="'+m.usa+'"></td>'+
+  '<td class="custo">—</td>';
+ tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcular));
+ return tr;
+}
+exemplos.forEach(m=>$('materiais').querySelector('tbody').appendChild(linha(m)));
+$('adicionar').onclick=()=>{
+ $('materiais').querySelector('tbody').appendChild(linha({nome:'Novo material',preco:0,vem:100,usa:100}));
+ calcular();
+};
+function calcular(){
+ let materiais=0;
+ document.querySelectorAll('#materiais tbody tr').forEach(tr=>{
+  const preco=numero(tr.querySelector('.preco').value);
+  const vem=numero(tr.querySelector('.vem').value)||1;
+  const usa=numero(tr.querySelector('.usa').value);
+  const custo=preco*(usa/vem);materiais+=custo;
+  tr.querySelector('.custo').textContent=reais(custo);
+ });
+ const valorHora=numero($('meta').value)/160;
+ const maoObra=numero($('horas').value)*valorHora;
+ const outros=numero($('fixos').value)+numero($('brindes').value);
+ const custoTotal=materiais+maoObra+outros;
+ const precoFinal=custoTotal*(1+numero($('lucro').value)/100);
+ $('totalMateriais').textContent=reais(materiais);
+ $('valorHora').textContent=reais(valorHora);
+ $('maoObra').textContent=reais(maoObra);
+ $('resMateriais').textContent=reais(materiais);
+ $('resOutros').textContent=reais(outros);
+ $('custoTotal').textContent=reais(custoTotal);
+ $('precoFinal').textContent=reais(precoFinal);
+ return{materiais,valorHora,maoObra,outros,custoTotal,precoFinal};
+}
+['meta','horas','fixos','brindes','lucro'].forEach(id=>$(id).addEventListener('input',calcular));
+$('baixar').onclick=()=>{
+ const r=calcular();
+ let csv='Planilha de Precificacao - exemplo (Dilly development)\nMaterial;Preco pago;Quanto vem;Quanto usa;Custo\n';
+ document.querySelectorAll('#materiais tbody tr').forEach(tr=>{
+  csv+=[tr.querySelector('.nome').value,tr.querySelector('.preco').value,tr.querySelector('.vem').value,tr.querySelector('.usa').value,tr.querySelector('.custo').textContent].join(';')+'\n';
+ });
+ csv+='Total de materiais;;;;'+reais(r.materiais)+'\nMao de obra;;;;'+reais(r.maoObra)+'\nCustos fixos + brindes e embalagens;;;;'+reais(r.outros)+'\nCusto total;;;;'+reais(r.custoTotal)+'\nPreco final com lucro;;;;'+reais(r.precoFinal)+'\n';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ a.download='planilha-precificacao-exemplo.csv';a.click();URL.revokeObjectURL(a.href);
+};
+calcular();
+</script>
+</body>
+</html>
