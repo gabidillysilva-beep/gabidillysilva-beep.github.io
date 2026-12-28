@@ -19,12 +19,14 @@ button.principal{background:linear-gradient(90deg,#ec4899,#8b5cf6);font-size:20p
 .habilidade{border:1px solid #334155;color:#64748b;border-radius:999px;padding:4px 10px;font-weight:700;transition:.3s;font-size:14px}
 .habilidade.acesa{color:#07101f;background:var(--cor);border-color:var(--cor);box-shadow:0 0 18px var(--cor)}
 #palco{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}
-canvas{width:min(100%,calc((100dvh - 205px)*1.5));max-height:100%;height:auto;aspect-ratio:3/2;display:block;background:#0b1230;border:2px solid #334155;border-radius:20px;touch-action:none}
+canvas{width:min(100%,calc((100dvh - 178px)*1.5));max-height:100%;height:auto;aspect-ratio:3/2;display:block;background:#0b1230;border:2px solid #334155;border-radius:20px;touch-action:none}
 #mensagem{min-height:34px;text-align:center;font-size:16px;font-weight:700;padding:5px}
-.painel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,20,.72);border-radius:20px;padding:14px;text-align:center}
+.painel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,20,.55);border-radius:20px;padding:10px;text-align:center;overflow:hidden}
 .painel.aberto{display:flex}
-.caixa{background:#111936;border:1px solid #475569;border-radius:22px;padding:16px;max-width:560px;width:100%;max-height:100%;overflow:hidden;line-height:1.45}
-.caixa h2{margin:0 0 6px;font-size:clamp(22px,4.4vw,34px)}
+.caixa{background:#111936;border:1px solid #475569;border-radius:22px;padding:14px 20px;max-width:760px;width:min(96%,760px);max-height:100%;overflow:hidden;line-height:1.4}
+.caixa p{margin:6px 0}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:8px}
+.caixa h2{margin:0 0 4px;font-size:clamp(22px,3.6vw,32px);white-space:nowrap}
 a.ver-portfolio{display:inline-block;margin-top:10px;background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 24px}
 a.contato{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#04150c;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 24px}
 #confetes{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -34,7 +36,7 @@ a.contato{display:inline-block;margin-top:10px;background:linear-gradient(90deg,
  main{padding:6px}
  #objetivo{font-size:13px;padding:6px 9px}#mensagem{font-size:14px;min-height:30px}
  .habilidade{font-size:12px;padding:3px 8px}
- canvas{width:min(100%,calc((100dvh - 215px)*1.5))}
+ canvas{width:min(100%,calc((100dvh - 200px)*1.5))}
  .caixa{padding:12px;font-size:14px}
 }
 @media(max-height:560px) and (orientation:landscape){
@@ -63,19 +65,17 @@ Desvie dos <b>bugs vermelhos 🐞</b>: cada um tira 1 coração. Você tem ❤�
 
 <section class="painel aberto" id="inicio"><div class="caixa">
 <h2>✨ Acenda o Portfólio</h2>
-<p>Arraste a bolinha de luz com o dedo ou o mouse, na mesma direção que você quer ir.<br>
-No teclado: <b>setas</b> ou <b>W A S D</b>.<br><br>
-Colete <b>30 fagulhas</b>, acenda as <b>6 habilidades</b> e desvie dos bugs vermelhos.</p>
-<button class="principal" id="jogar">▶ Jogar</button><br>
-<a class="ver-portfolio" href="../" target="_top">👀 Ver portfólio</a>
+<p>Arraste a bolinha com o dedo ou o mouse (teclado: <b>setas</b> ou <b>W A S D</b>). Colete <b>30 fagulhas</b>, acenda as <b>6 habilidades</b> e desvie dos bugs.</p>
+<div class="botoes"><button class="principal" id="jogar">▶ Jogar</button>
+<a class="ver-portfolio" href="../" target="_top">👀 Ver portfólio</a></div>
 </div></section>
 
 <section class="painel" id="fim"><div class="caixa">
 <h2 id="tituloFim">🎉 Portfólio aceso!</h2>
 <p id="textoFim"></p>
-<p><button class="principal" id="deNovo">↻ Jogar de novo</button></p>
-<a class="ver-portfolio" href="../" target="_top">👀 Ver portfólio</a><br>
-<a class="contato" href="mailto:dilly.dev.ti@hotmail.com?subject=Quero%20um%20site%20assim">💬 Quer um site assim? Fala comigo</a>
+<div class="botoes"><button class="principal" id="deNovo">↻ Jogar de novo</button>
+<a class="ver-portfolio" href="../" target="_top">👀 Ver portfólio</a>
+<a class="contato" href="mailto:dilly.dev.ti@hotmail.com?subject=Quero%20um%20site%20assim">💬 Quer um site assim? Fala comigo</a></div>
 </div></section>
 </div>
 
