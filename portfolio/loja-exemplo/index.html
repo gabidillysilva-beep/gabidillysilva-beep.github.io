@@ -154,4 +154,4 @@ vf.addEventListener('click',e=>{zoom=!zoom;const r=vf.getBoundingClientRect();vf
 vf.addEventListener('touchend',e=>{if(zoom||toqueX===null)return;const d=e.changedTouches[0].clientX-toqueX;if(Math.abs(d)>40)passarFoto(d<0?1:-1);toqueX=null});
 function ideia(){const t=encodeURIComponent('Olá! Quero criar a minha própria bolsa Miss Dilly Ateliê 🧩\n• Modelo: '+document.getElementById('cModelo').value+'\n• Cor: '+(document.getElementById('cCor').value||'a combinar')+'\n• Detalhes: '+(document.getElementById('cDetalhe').value||'a combinar')+'\n• Valor: a combinar');document.getElementById('cEnviar').href='https://wa.me/?text='+t}
 ['cModelo','cCor','cDetalhe'].forEach(id=>document.getElementById(id).addEventListener('input',ideia));ideia();
-</script></body></html>
+</script><script data-goatcounter="https://gabidilly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

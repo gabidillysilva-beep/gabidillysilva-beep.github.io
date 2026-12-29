@@ -390,5 +390,22 @@
       });
     })();
   </script>
+
+<script>
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a'); if(!a) return;
+ var h=a.getAttribute('href')||'';
+ var nome=null;
+ if(h.indexOf('loja-exemplo')>-1) nome='clique-loja-missdilly';
+ else if(h.indexOf('planilha')>-1) nome='clique-planilha';
+ else if(h.indexOf('calculadora-artesanal')>-1) nome='clique-calculadora';
+ else if(h.indexOf('conta-comigo')>-1) nome='clique-conta-comigo';
+ else if(h.indexOf('mailto:')===0) nome='clique-email';
+ else if(h.indexOf('linkedin.com')>-1) nome='clique-linkedin';
+ else if(h.indexOf('github.com')>-1) nome='clique-github';
+ else if(h==='#jogar') nome='clique-jogar';
+ if(nome && window.goatcounter && goatcounter.count) goatcounter.count({path:nome,event:true});
+});
+</script>
 </body>
 </html>
