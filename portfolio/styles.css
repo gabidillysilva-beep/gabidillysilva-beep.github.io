@@ -628,3 +628,4 @@ h1 em,.section-heading h2 em{color:#a9d1f5;text-shadow:none;}
 .chart i{background:#5ea8e6;}
 .phone-mock small{color:#f2a9c4;}
 .hero-lead strong{color:#eef4fb;}
+@media (min-width:721px){.main-nav{background:transparent;border:none;box-shadow:none;}}
