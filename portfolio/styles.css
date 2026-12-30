@@ -760,3 +760,7 @@ a[href*="linkedin.com"]:hover,a[href*="github.com/gabidillysilva-beep"]:hover{ba
 .chart i:nth-child(4){background:#ffd166;}
 .tags span{background:rgba(255,209,102,.14);color:#ffd166;border-color:rgba(255,209,102,.55);}
 .process-grid li:nth-child(4){border-top-color:#ffd166;}
+
+/* LinkedIn/GitHub: contorno azul, escrita rosa padronizada */
+a[href*="linkedin.com"],a[href*="github.com/gabidillysilva-beep"]{color:#ff8abf!important;border-color:#54b9ff!important;background:rgba(255,255,255,.04)!important;box-shadow:0 8px 20px rgba(84,185,255,.18);}
+a[href*="linkedin.com"]:hover,a[href*="github.com/gabidillysilva-beep"]:hover{background:rgba(84,185,255,.16)!important;border-color:#54b9ff!important;color:#ff8abf!important;}
