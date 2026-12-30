@@ -712,3 +712,8 @@ h1 em,.section-heading h2 em{color:#7cc0ff;background:linear-gradient(transparen
 .footer-grid strong{color:#7cc0ff;}
 ::selection{background:rgba(255,138,191,.45);color:#fff;}
 @media (max-width:720px){.main-nav{background:rgba(18,48,88,.98);border-color:rgba(140,200,255,.34);}}
+
+/* Traço sob “mais tempo” no mesmo rosa do eyebrow */
+h1 em{background:linear-gradient(transparent 84%,#ff8abf 84%);}
+
+
