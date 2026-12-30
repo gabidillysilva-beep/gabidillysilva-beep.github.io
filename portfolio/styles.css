@@ -622,3 +622,9 @@ h1 em,.section-heading h2 em{color:#a9d1f5;text-shadow:none;}
   *,*::before,*::after{animation:none!important;transition:none!important;}
   .reveal{opacity:1;transform:none;}
 }
+.section-heading.light .eyebrow{color:#9fc6ee;}
+.project-card:nth-child(2) .project-type,.project-card:nth-child(3) .project-type,.project-card:nth-child(4) .project-type{color:#9db8d2;}
+.mock-body strong{color:#a9d1f5;}
+.chart i{background:#5ea8e6;}
+.phone-mock small{color:#f2a9c4;}
+.hero-lead strong{color:#eef4fb;}
